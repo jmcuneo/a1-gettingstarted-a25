@@ -3,26 +3,144 @@
   <head>
     <title>CS4241 Assignment 1</title>
     <meta charset="utf-8">
-  </head>
-  <body>
-    <h1>Information about [Your name here]</h1>
-    <p>
-      [Self introduction]
-    </p>
-    <p>
-      [Major and other information]
-    </p>
-    <p>
-      [Other things]
-    </p>
+    <link rel="stylesheet" href="reset.css" type="text/css">
+    <link rel="stylesheet" href="myStyles.css" type="text/css">
 
-    <h2>Experience</h2>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Open Sans', sans-serif; }
+    </style>
+  </head>
+  <button class="toggle-switch button" onclick="document.body.classList.toggle('dark')">Toggle Dark Mode</button>
+
+  <header>
+    <nav>
+    <a href="#">Home</a>
+    <a href="https://fonts.google.com/selection/embed" target="_blank">Google Font Page</a>
+    <a href="https://www.espn.com/nba/player/stats/_/id/1966/lebron-james" target="_blank">Lebron Stats</a>
+  </nav>
+  </header>
+
+  <body>
+  <div class="section-flex">
+  <section class = "boxed-text animate-text">
+    <h1> Information about Joseph Abata</h1>
     <p>
-      Working experience
+      Hi, I'm Joe Abata, Class of 2026. My main interests and hobbies are climbing,
+      playing guitar, and playing video games.
+    </p>
+    <p>
+      I am a Computer Science Major!!!
+    </p>
+  </section>
+
+  <section class="card-style">
+    <div class="card animate-text">
+      <h1> My favorite NBA Player</h1>
+      <p>My favorite NBA player is Lebonbon James</p>
+      <button class="button" onclick="showImage()">Click Me</button>
+    </div>
+  </section>
+  </div>
+
+  <div class="centered-div">
+    <img id="lebronImg" class="clip-image" src="https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png" alt="Lebron" />
+  </div>
+
+  <script>
+    function showImage() {
+      document.getElementById("lebronImg").style.display = "block";
+    }
+  </script>
+
+  <div class="section-flex">
+    <section>
+    <h2>Experience</h2>
+
+    <p>
+      Previous Computer Science Courses:
     </p>
     <ul>
-      <li>IBM/Rational</li>
-      <li>WPI</li>
+      <li>CS 1101 - Introduction To Program Design</li>
+      <li>CS 2103 - Accelerated Object-Oriented Design Concepts</li>
+      <li>CS 2303 - Systems Programming Concepts</li>
+      <li>CS 2011 - Introduction To Machine Organization And Assembly Language</li>
+      <li>CS 2022/ MA 2201 - Discrete Mathematics</li>
+      <li>CS 2223 - Algorithms</li>
+      <li>CS 3133 - Foundations Of Computer Science</li>
+      <li>CS 3516 - Computer Networks</li>
+      <li>CS 3013 - Operating Systems</li>
+      <li>CS 3733 - Software Engineering</li>
+      <li>CS 3431 - Database Systems I</li>
     </ul>
+    <p>
+      Experience with Technologies and Methods:
+    </p>
+    <ul>
+      <li>HTML - some</li>
+      <li>CSS - some</li>
+      <li>Java - a lot</li>
+      <li>JavaScript - some</li>
+      <li>Python - some</li>
+      <li>Unit testing - some</li>
+      <li>Refactoring code - a lot</li>
+    </ul>
+    </section>
+
+  <canvas id="ballCanvas" width="500" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById("ballCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let x = canvas.width / 2;
+    let y = canvas.height / 2;
+    let radius = 20;
+    let dx = 3;
+    let dy = 2;
+    let color = "cyan";
+
+    function drawBall() {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.closePath();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      drawBall();
+      x += dx;
+      y += dy;
+
+      if (x + radius > canvas.width || x - radius < 0) {
+        dx = -dx;
+        color = getRandomColor();
+      }
+      if (y + radius > canvas.height || y - radius < 0) {
+        dy = -dy;
+        color = getRandomColor();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function getRandomColor() {
+      return `hsl(${Math.random() * 360}, 100%, 50%)`;
+    }
+
+    animate();
+  </script>
+    </div>
+
+    <footer>
+      <p>&copy; Jabata Inc.</p>
+    </footer>
   </body>
+
+
 </html>
